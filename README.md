@@ -37,3 +37,16 @@ python -m unittest -v
 ## 調整規則
 改 `game.py` 即可：`BOARD`（棋盤格）、`EVENTS`（事件卡）、`MODES`（勝利顆數）、`story_beats` / `ending_text`（故事文字）。
 改 `BOARD` 長度或內容時，前端 `static/index.html` 的 `BOARD` 與 `CELL` 座標也要同步（只影響畫面佈局）。
+
+
+## 部署到 Render
+
+此專案已提供 WSGI `app`，可由 Gunicorn 啟動。
+
+Render Web Service 設定：
+- **Root Directory**：`gem_island`
+- **Runtime**：Python
+- **Build Command**：`pip install -r requirements.txt`
+- **Start Command**：`gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --threads 4`
+
+`--workers 1` 是因為目前遊戲狀態存在伺服器記憶體中；使用多個 worker 可能讓同一場遊戲在不同 worker 間找不到狀態。
