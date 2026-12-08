@@ -47,6 +47,9 @@ Render Web Service 設定：
 - **Root Directory**：`gem_island`
 - **Runtime**：Python
 - **Build Command**：`pip install -r requirements.txt`
-- **Start Command**：`gunicorn server:app --bind 0.0.0.0:$PORT --workers 1 --threads 4`
+- **Start Command**：`gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4`
 
 `--workers 1` 是因為目前遊戲狀態存在伺服器記憶體中；使用多個 worker 可能讓同一場遊戲在不同 worker 間找不到狀態。
+
+
+`app.py` 是 Gunicorn 相容入口，也可使用 `gunicorn server:app`。
